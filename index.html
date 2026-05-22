@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>✨ Something Special is Coming ✨</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: radial-gradient(circle at 30% 10%, #1e0f2e, #2d1b3a, #0e0717);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Poppins', 'Segoe UI', sans-serif;
+            position: relative;
+            overflow-x: hidden;
+            padding: 2rem;
+        }
+
+        .floating-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+        .float-item {
+            position: absolute;
+            font-size: 1.5rem;
+            opacity: 0.3;
+            animation: floatUp 14s infinite linear;
+        }
+        @keyframes floatUp {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            15% { opacity: 0.5; }
+            85% { opacity: 0.4; }
+            100% { transform: translateY(-20vh) rotate(15deg); opacity: 0; }
+        }
+
+        .magic-card {
+            position: relative;
+            z-index: 20;
+            max-width: 650px;
+            width: 90%;
+            background: rgba(255, 248, 250, 0.15);
+            backdrop-filter: blur(25px);
+            border-radius: 80px;
+            padding: 2.5rem 1.8rem;
+            text-align: center;
+            box-shadow: 0 25px 45px rgba(0,0,0,0.3), 0 0 0 1px rgba(255,255,255,0.2);
+            border: 1px solid rgba(255,220,240,0.4);
+            transition: all 0.3s;
+            animation: cardFloat 4s infinite alternate;
+        }
+        @keyframes cardFloat {
+            0% { transform: translateY(0px); }
+            100% { transform: translateY(-10px); }
+        }
+
+        .big-text {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.8rem;
+            background: linear-gradient(135deg, #f3c6ff, #ffb3e6, #e0aaff);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            margin: 0.5rem 0;
+            letter-spacing: -0.5px;
+            animation: textPulse 1.5s infinite alternate;
+        }
+        @keyframes textPulse {
+            0% { text-shadow: 0 0 5px rgba(255,200,230,0.3); transform: scale(1); }
+            100% { text-shadow: 0 0 15px rgba(224,170,255,0.6); transform: scale(1.01); }
+        }
+
+        .timer-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin: 2rem 0 1.5rem;
+        }
+        .time-block {
+            background: rgba(0,0,0,0.3);
+            border-radius: 50px;
+            padding: 0.6rem 1rem;
+            min-width: 85px;
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(255,255,255,0.2);
+            transition: all 0.2s;
+        }
+        .time-number {
+            font-size: 2.2rem;
+            font-weight: 700;
+            font-family: monospace;
+            background: linear-gradient(135deg, #fff, #f0c6ff);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+        .time-label {
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: rgba(255,255,240,0.8);
+        }
+
+        .secret-hint {
+            font-size: 0.75rem;
+            color: rgba(255,220,240,0.7);
+            margin-top: 1.5rem;
+            font-style: italic;
+            letter-spacing: 0.5px;
+        }
+
+        footer {
+            margin-top: 1.5rem;
+            font-size: 0.7rem;
+            color: rgba(200,170,190,0.7);
+        }
+
+        /* CELEBRATION OVERLAY (hidden initially) */
+        .celebration-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(30, 15, 46, 0.95);
+            backdrop-filter: blur(15px);
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.5s ease, visibility 0s linear 0.5s;
+            pointer-events: none;
+        }
+        .celebration-overlay.active {
+            opacity: 1;
+            visibility: visible;
+            transition: opacity 0.5s ease;
+            pointer-events: auto;
+        }
+        .celebration-content {
+            text-align: center;
+            animation: zoomGlow 0.6s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+        }
+        .celebration-content h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.5rem;
+            background: linear-gradient(135deg, #ffd966, #ffb3e6, #e84393);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            margin-bottom: 1rem;
+        }
+        .celebration-content p {
+            font-size: 1.2rem;
+            color: #ffd5ea;
+            letter-spacing: 2px;
+        }
+        @keyframes zoomGlow {
+            from { transform: scale(0.7); opacity: 0; text-shadow: 0 0 0px #fff; }
+            to { transform: scale(1); opacity: 1; text-shadow: 0 0 30px #e84393; }
+        }
+
+        @media (max-width: 600px) {
+            .big-text { font-size: 2rem; }
+            .time-block { min-width: 65px; padding: 0.4rem; }
+            .time-number { font-size: 1.6rem; }
+            .magic-card { padding: 1.8rem; }
+            .celebration-content h1 { font-size: 2.2rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="floating-bg" id="floatingBg"></div>
+
+<div class="magic-card">
+    <div class="big-text">✨ Something big is coming ✨</div>
+    <div class="big-text" style="font-size:2.2rem; margin-top:-0.2rem;">… something special</div>
+
+    <div class="timer-container">
+        <div class="time-block"><div class="time-number" id="days">00</div><div class="time-label">Days</div></div>
+        <div class="time-block"><div class="time-number" id="hours">00</div><div class="time-label">Hours</div></div>
+        <div class="time-block"><div class="time-number" id="minutes">00</div><div class="time-label">Minutes</div></div>
+        <div class="time-block"><div class="time-number" id="seconds">00</div><div class="time-label">Seconds</div></div>
+    </div>
+
+    <div class="secret-hint">💜 I've been waiting for this day from my side 💜</div>
+    <footer>💜 Until the magic unfolds 💜</footer>
+</div>
+
+<!-- Celebration Overlay -->
+<div id="celebrationOverlay" class="celebration-overlay">
+    <div class="celebration-content">
+        <h1>🎉 It's time! 🎉</h1>
+        <p>✨ The magic is about to begin ✨</p>
+        <p style="font-size:0.9rem; margin-top:1rem;">💜 Get ready... 💜</p>
+    </div>
+</div>
+
+<script>
+    // ========== TARGET DATE: 12 JUNE 2026 ==========
+    const targetDate = new Date(2026, 5, 12, 0, 0, 0); // month 5 = June
+    let redirectTriggered = false;  // prevent multiple redirects
+
+    function updateCountdown() {
+        const now = new Date();
+        const diff = targetDate - now;
+        if (diff <= 0 && !redirectTriggered) {
+            redirectTriggered = true;
+            // Show celebration animation
+            showCelebrationAndRedirect();
+            return;
+        }
+        const days = Math.floor(diff / (1000*60*60*24));
+        const hours = Math.floor((diff % 86400000) / 3600000);
+        const mins = Math.floor((diff % 3600000) / 60000);
+        const secs = Math.floor((diff % 60000) / 1000);
+        document.getElementById('days').innerText = String(days).padStart(2,'0');
+        document.getElementById('hours').innerText = String(hours).padStart(2,'0');
+        document.getElementById('minutes').innerText = String(mins).padStart(2,'0');
+        document.getElementById('seconds').innerText = String(secs).padStart(2,'0');
+    }
+
+    function showCelebrationAndRedirect() {
+        const overlay = document.getElementById('celebrationOverlay');
+        overlay.classList.add('active');
+        
+        // Burst confetti (canvas)
+        burstConfetti();
+        
+        // Also add floating hearts and stars for extra magic
+        for (let i = 0; i < 100; i++) {
+            setTimeout(() => {
+                let heart = document.createElement('div');
+                heart.innerHTML = ['💜', '✨', '⭐', '🎉', '🎈'][Math.floor(Math.random() * 5)];
+                heart.style.position = 'fixed';
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.bottom = '0px';
+                heart.style.fontSize = (Math.random() * 30 + 20) + 'px';
+                heart.style.animation = 'floatUp 2.5s ease-out forwards';
+                heart.style.pointerEvents = 'none';
+                heart.style.zIndex = '10000';
+                document.body.appendChild(heart);
+                setTimeout(() => heart.remove(), 2500);
+            }, i * 20);
+        }
+        
+        // Redirect after 2.5 seconds (so the user enjoys the animation)
+        setTimeout(() => {
+            window.location.href = "https://ayushkr3092.github.io/ak/";  // 👈 CHANGE TO YOUR REAL BIRTHDAY PAGE
+        }, 2500);
+    }
+
+    // Confetti burst function
+    function burstConfetti() {
+        const canvas = document.createElement('canvas');
+        canvas.style.position = 'fixed';
+        canvas.style.top = '0';
+        canvas.style.left = '0';
+        canvas.style.width = '100%';
+        canvas.style.height = '100%';
+        canvas.style.pointerEvents = 'none';
+        canvas.style.zIndex = '9999';
+        document.body.appendChild(canvas);
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        let particles = [];
+        for (let i = 0; i < 260; i++) {
+            particles.push({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height - canvas.height,
+                size: Math.random() * 10 + 4,
+                color: `hsl(${Math.random() * 70 + 280}, 85%, 65%)`,
+                speedY: Math.random() * 8 + 4,
+                speedX: (Math.random() - 0.5) * 5
+            });
+        }
+        let anim;
+        function draw() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for (let p of particles) {
+                ctx.fillStyle = p.color;
+                ctx.fillRect(p.x, p.y, p.size, p.size / 1.5);
+                p.y += p.speedY;
+                p.x += p.speedX;
+                if (p.y > canvas.height + 50) p.y = -30;
+            }
+            anim = requestAnimationFrame(draw);
+        }
+        draw();
+        setTimeout(() => { cancelAnimationFrame(anim); canvas.remove(); }, 3000);
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // ========== FLOATING BACKGROUND (hearts, stars, balloons) ==========
+    const bg = document.getElementById('floatingBg');
+    const icons = ['💜', '✨', '⭐', '🌸', '🎈', '🎉', '🎂', '🕯️', '💖', '🎀', '🌟'];
+    for (let i = 0; i < 180; i++) {
+        let el = document.createElement('div');
+        el.classList.add('float-item');
+        el.innerHTML = icons[Math.floor(Math.random() * icons.length)];
+        el.style.left = Math.random() * 100 + '%';
+        el.style.fontSize = (Math.random() * 36 + 18) + 'px';
+        el.style.animationDuration = (Math.random() * 18 + 6) + 's';
+        el.style.animationDelay = Math.random() * 15 + 's';
+        bg.appendChild(el);
+    }
+</script>
+
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+</body>
+</html>
